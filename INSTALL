@@ -1,0 +1,37 @@
+INSTALLATION
+============
+
+Requirements
+------------
+- Linux (Ubuntu 20.04+ recommended) with an NVIDIA GPU
+- CUDA Toolkit 11.x or 12.x (includes NPP: nppc, nppisu, nppicc, nppif)
+- g++, make, curl
+- Optional: Python 3 + Pillow (for generating proof/montage.jpg)
+
+Setup & Run
+-----------
+1. Check GPU and CUDA toolkit:
+       nvidia-smi
+       nvcc --version
+
+2. Clone the repository:
+       git clone https://github.com/ThangQT2606/cuda-batch-edge-detection.git
+       cd cuda-batch-edge-detection
+
+3. Download the BSDS500 dataset (500 images, ~40 MB):
+       bash scripts/download_data.sh
+
+4. Build:
+       make
+   If CUDA is installed outside /usr/local/cuda:
+       make CUDA_PATH=/path/to/cuda
+
+5. Run batch edge detection with CPU verification:
+       ./bin/batchEdgeDetector --input data/input --output data/output --verify
+
+   Or run everything (download, build, execute, and save logs/montage to proof/):
+       ./run.sh
+
+Windows Notes
+-------------
+Directory traversal in src/image_io.cpp uses POSIX <dirent.h>. On Windows, run inside WSL2 with the NVIDIA CUDA driver for WSL enabled and follow the Linux steps above.

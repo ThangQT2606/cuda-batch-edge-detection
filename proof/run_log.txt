@@ -1,0 +1,29 @@
+=== GPU Batch Edge Detector (CUDA + NPP) ===
+GPU            : NVIDIA L4 (SM 8.9, 58 SMs)
+CUDA driver    : 12.6, runtime 11.3
+NPP version    : 11.3.3
+Input folder   : data/input (500 images, largest 481x481)
+Output folder  : data/output
+Threshold      : 60   Streams: 4   Mode: binary edges   Verify: yes
+
+  queued 50 / 500 images
+  queued 100 / 500 images
+  queued 150 / 500 images
+  queued 200 / 500 images
+  queued 250 / 500 images
+  queued 300 / 500 images
+  queued 350 / 500 images
+  queued 400 / 500 images
+  queued 450 / 500 images
+  queued 500 / 500 images
+
+=== Summary ===
+Images processed        : 500
+Total pixels            : 77.20 megapixels
+Mean edge density       : 22.08 %
+End-to-end wall time    : 15710.2 ms (incl. 1806.5 ms CPU decoding)
+GPU timeline (events)   : 15710.3 ms -> 31.8 images/s, 4.9 MP/s
+GPU-only pipeline bench : 0.104 ms per 481x321 image (H2D+gray+gauss+sobel+D2H) -> 1478.7 MP/s
+Verification            : 500 images checked, 0 mismatching pixels -> PASSED
+Per-image results       : data/output/results.csv
+Edge maps written to    : data/output
